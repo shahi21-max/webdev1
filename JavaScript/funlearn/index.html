@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FunLearn – Interactive Kids Learning Adventure</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="brand" id="homeLogoBtn" role="button" tabindex="0" title="Go to Dashboard">
+      <img src="assets/images/mascot.svg" alt="Sparky Mascot" class="brand-icon">
+      <span class="brand-name">FunLearn</span>
+    </div>
+
+    <div class="topbar-stats" id="topbarStats" hidden>
+      <span class="stat-pill age-pill" id="navAgeBadge">Ages 3–5</span>
+      <span class="stat-pill level-pill" id="navLevelBadge">Lvl 1</span>
+      <span class="stat-pill xp-pill">⚡ <span id="navXp">0</span> XP</span>
+      <span class="stat-pill star-pill">⭐ <span id="navStars">0</span></span>
+      <span class="stat-pill streak-pill">🔥 <span id="navStreak">1</span>d</span>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="sfxToggleBtn" class="icon-btn" title="Toggle Sound Effects" aria-pressed="true">🔊 SFX</button>
+      <button id="musicToggleBtn" class="icon-btn" title="Toggle Background Music" aria-pressed="false">🎵 Music</button>
+      <button id="voiceToggleBtn" class="icon-btn" title="Toggle Voice Read-Aloud" aria-pressed="true">🗣️ Voice</button>
+      <button id="a11yToggleBtn" class="icon-btn" title="Accessibility Mode (Larger Text & Reduced Motion)" aria-pressed="false">♿ Easy View</button>
+      <button id="parentBtn" class="icon-btn parent-btn" title="Parent Dashboard">👨‍👩‍👧 Parents</button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- 1. AGE SELECTION / WELCOME SCREEN -->
+    <section id="welcomeScreen" class="screen active">
+      <div class="welcome-hero">
+        <img src="assets/images/mascot.svg" alt="Sparky the Owl" class="hero-mascot bounce-float">
+        <div class="speech-bubble">
+          <h1>Hi Explorer! I'm Sparky! 🦉</h1>
+          <p>Ready for a super fun learning adventure? Pick your age group to begin!</p>
+          <button id="welcomeSpeakBtn" class="mini-speak-btn">🔊 Hear Sparky</button>
+        </div>
+      </div>
+
+      <div class="age-cards">
+        <button class="age-card card-explorers" data-age="explorers">
+          <span class="age-emoji">🧸</span>
+          <h2>Little Explorers</h2>
+          <span class="age-range">Ages 3–5</span>
+          <p>ABCs, Numbers 1–20, Colors, Shapes, Animal Sounds &amp; Picture Puzzles!</p>
+          <span class="play-cta">Start Exploring →</span>
+        </button>
+
+        <button class="age-card card-smart" data-age="smart">
+          <span class="age-emoji">🚀</span>
+          <h2>Smart Kids</h2>
+          <span class="age-range">Ages 6–8</span>
+          <p>Addition, Subtraction, Spelling, Nature Quizzes, Memory &amp; Word Puzzles!</p>
+          <span class="play-cta">Let's Go →</span>
+        </button>
+
+        <button class="age-card card-genius" data-age="genius">
+          <span class="age-emoji">🧠</span>
+          <h2>Young Geniuses</h2>
+          <span class="age-range">Ages 9–12</span>
+          <p>Fractions, Science, Grammar, Geography, Coding Logic &amp; Timed Challenges!</p>
+          <span class="play-cta">Challenge Me →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. MAIN DASHBOARD -->
+    <section id="dashboardScreen" class="screen">
+      <div class="dashboard-banner">
+        <div class="mascot-guide">
+          <img src="assets/images/mascot.svg" alt="Sparky" class="guide-mascot">
+          <div class="guide-text">
+            <h2 id="dashWelcomeTitle">Welcome back, Explorer!</h2>
+            <p id="dashMascotMsg">Pick any game below to earn stars and level up!</p>
+            <button id="dashSpeakBtn" class="mini-speak-btn">🔊 Read</button>
+          </div>
+        </div>
+        <button id="changeAgeBtn" class="secondary-btn">Switch Age Group</button>
+      </div>
+
+      <!-- Progress & Daily Goal -->
+      <div class="dashboard-widgets">
+        <div class="widget-card goal-card">
+          <div class="widget-header">
+            <h3>🎯 Daily Learning Goal</h3>
+            <span id="dailyGoalText">0 / 5 Games</span>
+          </div>
+          <div class="progress-track">
+            <div id="dailyGoalBar" class="progress-fill" style="width: 0%;"></div>
+          </div>
+          <p class="widget-sub" id="xpLevelText">Level 1 • 0 / 100 XP to Level 2</p>
+          <div class="progress-track xp-track">
+            <div id="xpProgressBar" class="progress-fill xp-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="widget-card challenges-card">
+          <h3>📅 Daily Challenges</h3>
+          <ul id="dailyChallengeList" class="challenge-list"></ul>
+        </div>
+      </div>
+
+      <!-- 6 Interactive Mini-Games -->
+      <div class="section-heading">
+        <h2>🎮 Choose Your Adventure</h2>
+        <p id="ageFocusHint">Games tailored for your age group!</p>
+      </div>
+
+      <div class="games-grid">
+        <button class="game-tile tile-quiz" data-game="quiz">
+          <span class="game-icon">❓</span>
+          <h3>Quiz Master</h3>
+          <p>Fun multiple-choice trivia with instant hints!</p>
+          <span class="tile-badge" id="badge-quiz">Play!</span>
+        </button>
+
+        <button class="game-tile tile-memory" data-game="memory">
+          <span class="game-icon">🃏</span>
+          <h3>Memory Match</h3>
+          <p>Flip cards and find all matching pairs!</p>
+          <span class="tile-badge" id="badge-memory">Play!</span>
+        </button>
+
+        <button class="game-tile tile-drag" data-game="dragdrop">
+          <span class="game-icon">🧩</span>
+          <h3>Drag &amp; Drop</h3>
+          <p>Match words, shapes, and pictures together!</p>
+          <span class="tile-badge" id="badge-dragdrop">Play!</span>
+        </button>
+
+        <button class="game-tile tile-math" data-game="math">
+          <span class="game-icon">🔢</span>
+          <h3>Math Adventure</h3>
+          <p>Solve math quests to unlock higher levels!</p>
+          <span class="tile-badge" id="badge-math">Play!</span>
+        </button>
+
+        <button class="game-tile tile-word" data-game="word">
+          <span class="game-icon">🔤</span>
+          <h3>Word Builder</h3>
+          <p>Unscramble letters to build awesome words!</p>
+          <span class="tile-badge" id="badge-word">Play!</span>
+        </button>
+
+        <button class="game-tile tile-brain" data-game="brain">
+          <span class="game-icon">💡</span>
+          <h3>Brain Challenge</h3>
+          <p>Patterns, logic puzzles, and brain teasers!</p>
+          <span class="tile-badge" id="badge-brain">Play!</span>
+        </button>
+      </div>
+
+      <!-- Achievement Badges -->
+      <div class="section-heading">
+        <h2>🏆 Achievement Badges</h2>
+      </div>
+      <div id="achievementsGrid" class="achievements-grid"></div>
+    </section>
+
+    <!-- 3. MINI-GAME ARENA SCREEN -->
+    <section id="gameScreen" class="screen">
+      <div class="game-header">
+        <button id="backToDashBtn" class="secondary-btn">← Dashboard</button>
+        <h2 id="activeGameTitle">Mini-Game</h2>
+        <div class="game-meta">
+          <span class="meta-pill" id="gameLevelPill">Level 1</span>
+          <span class="meta-pill" id="gameScorePill">Score: 0</span>
+          <span class="meta-pill timer-pill" id="gameTimerPill" hidden>⏱️ 30s</span>
+          <button id="restartGameBtn" class="secondary-btn">🔄 Restart</button>
+        </div>
+      </div>
+
+      <div id="gameBoard" class="game-board"></div>
+
+      <div id="gameFeedback" class="game-feedback" hidden></div>
+    </section>
+  </main>
+
+  <!-- 4. PARENT DASHBOARD MODAL -->
+  <div id="parentModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="parentModalTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="parentModalTitle">👨‍👩‍👧 Parent Progress Report</h2>
+        <button id="closeParentModalBtn" class="close-btn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="parent-summary">
+        <div class="summary-box">
+          <span>Age Group</span>
+          <strong id="parentAgeLabel">—</strong>
+        </div>
+        <div class="summary-box">
+          <span>Total XP</span>
+          <strong id="parentXpLabel">0</strong>
+        </div>
+        <div class="summary-box">
+          <span>Stars Earned</span>
+          <strong id="parentStarsLabel">0</strong>
+        </div>
+        <div class="summary-box">
+          <span>Games Played</span>
+          <strong id="parentGamesLabel">0</strong>
+        </div>
+      </div>
+
+      <h3>Activity Breakdown</h3>
+      <div id="parentReportList" class="report-list"></div>
+
+      <div class="parent-controls">
+        <label for="dailyGoalSelect">Daily Goal Target:</label>
+        <select id="dailyGoalSelect">
+          <option value="3">3 Games / Day</option>
+          <option value="5">5 Games / Day</option>
+          <option value="8">8 Games / Day</option>
+          <option value="10">10 Games / Day</option>
+        </select>
+      </div>
+
+      <div class="parent-actions">
+        <button id="parentChangeAgeBtn" class="secondary-btn">Change Age Group</button>
+        <button id="resetProgressBtn" class="danger-btn">Reset All Progress</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
